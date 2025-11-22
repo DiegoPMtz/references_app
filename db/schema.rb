@@ -10,8 +10,33 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_22_144116) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_22_145335) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "references", force: :cascade do |t|
+    t.string "title"
+    t.jsonb "authors"
+    t.string "year"
+    t.string "doi"
+    t.string "fingerprint"
+    t.jsonb "raw_metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "source_entries", force: :cascade do |t|
+    t.bigint "reference_id", null: false
+    t.string "source_name"
+    t.text "raw_text"
+    t.string "raw_apa_citation"
+    t.string "parsed_title"
+    t.string "parsed_authors"
+    t.string "parsed_year"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reference_id"], name: "index_source_entries_on_reference_id"
+  end
+
+  add_foreign_key "source_entries", "references"
 end
